@@ -1,5 +1,7 @@
 # NHS waiting times: a data quality check, then a recommendation
 
+> **In plain words:** Before analysing NHS waiting lists, I checked the data and found a mistake: a Total row that doubled the count. After the fix, my totals matched the published NHS England figures in all 13 months, and 4 of 126 trusts were getting worse on a steady trend.
+
 **Question:** since October 2025, which NHS trusts in England are getting worse on the 18-week waiting standard, and where should a manager act first?
 
 I built this to show how I work with messy public data: write the data quality checks first, prove the checks can fail, reconcile my totals to the official published figures, and only then rank trusts. The one-page answer is [`REPORT.md`](REPORT.md). The full list of checks is [`outputs/checks_report.md`](outputs/checks_report.md).
