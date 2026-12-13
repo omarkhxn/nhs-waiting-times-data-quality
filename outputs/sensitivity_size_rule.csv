@@ -1,0 +1,4 @@
+min_waiting,trusts_tested,trusts_flagged,top10_overlap_with_5000_rule
+2500,130,6,4
+5000,126,4,4
+10000,121,3,3

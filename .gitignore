@@ -1,0 +1,9 @@
+# Raw monthly NHS files (about 46 MB). Fetch with: python run_all.py --download
+data/raw/*.zip
+data/raw/*.xlsx
+# Temporary extracted CSVs
+*.csv.tmp
+__pycache__/
+.venv/
+.DS_Store
+*.pyc

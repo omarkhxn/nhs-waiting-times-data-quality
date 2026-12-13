@@ -1,0 +1,11 @@
+provider_code,provider_name,months_present,last_month_seen,waiting_last_seen,max_monthly_jump_pct,structural_ok,eligible,status
+RA7,BRISTOL NHS FOUNDATION TRUST,13,2026-10-01,98805,87.6,False,False,one-month jump over 30% (merger or reporting change)
+RX1,NOTTINGHAM UNIVERSITY HOSPITALS NHS TRUST,11,2026-08-01,86339,10.3,False,False,missing months
+RF4,"BARKING, HAVERING AND REDBRIDGE UNIVERSITY HOSPITALS NHS TRUST",12,2026-10-01,62828,4.9,False,False,missing months
+RK9,UNIVERSITY HOSPITALS PLYMOUTH NHS TRUST,9,2026-06-01,47271,3.5,False,False,missing months
+RVJ,NORTH BRISTOL NHS TRUST,9,2026-06-01,42031,4.9,False,False,missing months
+RNS,NORTHAMPTON GENERAL HOSPITAL NHS TRUST,10,2026-07-01,39936,6.5,False,False,missing months
+RA9,TORBAY AND SOUTH DEVON NHS FOUNDATION TRUST,6,2026-03-01,33473,2.6,False,False,missing months
+RCF,AIREDALE NHS FOUNDATION TRUST,12,2026-09-01,14769,3.3,False,False,missing months
+RW5,LANCASHIRE & SOUTH CUMBRIA NHS FOUNDATION TRUST,11,2026-08-01,3267,0.0,False,False,missing months
+RW4,MERSEY CARE NHS FOUNDATION TRUST,6,2026-03-01,53,0.0,False,False,missing months

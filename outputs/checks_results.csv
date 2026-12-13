@@ -1,0 +1,28 @@
+id,group,check,result,blocking,rows_checked,rows_affected,months_failing,example,what_was_done
+R01,Missing values,Provider code and provider name are filled in,PASS,True,2362317,0,0,,Stop. Cannot analyse a trust without an identifier.
+R02,Missing values,Commissioner code is filled in,PASS,True,2362317,0,0,,Stop. We need it to apply the NONC rule (R16).
+R03,Missing values,Commissioner name is filled in (incomplete-pathway rows),FAIL,False,833225,13783,12,code NONC,"Not used in the analysis (we analyse by provider). Rows with code NONC are removed, see R16."
+R04,Missing values,'Total' column is filled in (incomplete-pathway rows),FAIL,False,833225,833225,13,,The file leaves 'Total' empty for incomplete pathways and puts the count in 'Total All'. We use 'Total All' and rebuild the total from the week columns (proved equal in R11).
+R05,Missing values,Week-band cells are filled in (incomplete-pathway rows),FAIL,False,87488625,11355576,13,,Blank cells are counted as 0. Safe because the row still adds up to 'Total All' (R11).
+R06,Duplicates,"No repeated row for the same month, provider, commissioner, part and specialty",PASS,True,2362317,0,0,,Stop. A repeat would double count patients.
+R07,Types,Period column matches the month of the file,PASS,True,2362317,0,0,,Stop. The file would be the wrong month.
+R08,Types,Every week-band cell is a whole number or blank (no text such as '*' or '-'),PASS,True,172672041,0,0,,Stop. Text in a count column would break the sums.
+R09,Types,'Total All' is a whole number on every row,PASS,True,2362317,0,0,,Stop.
+R10,Ranges,No negative counts,PASS,True,172672041,0,0,,Stop.
+R11,Totals,'Total All' equals the sum of the week bands (incomplete-pathway rows),PASS,True,833225,0,0,,"Stop. If the row does not add up, we cannot trust the bands."
+R12,Totals,Specialty rows add up to the 'Total' specialty row (C_999),PASS,True,168006,0,0,,"Stop. The clean table keeps the specialty rows and drops C_999, because adding both would count every patient twice."
+R13,Allowed values,RTT Part Type is one of the five known parts,PASS,True,2362317,0,0,,Stop.
+R14,Allowed values,Treatment Function Code is one of the 24 known codes,PASS,True,2362317,0,0,,Stop. A new code would need a decision (is it a total or a specialty?).
+R15,Totals,'Incomplete with decision to admit' (Part_2A) is never bigger than 'Incomplete' (Part_2),FAIL,False,395582,47,11,,"We do not use Part_2A at all, so nothing is changed. Logged so nobody uses it by mistake."
+R16,Business rule,"No pathways under commissioner code NONC (no commissioner, blank name)",FAIL,False,833225,13382,13,"30,302 pathways",Removed. NHS England's published headline leaves them out; the totals only reconcile (K03) without them.
+K01,Ranges,"Clean rows: waiting > 0, 0 <= within 18 <= waiting, 0 <= over 52 <= waiting",PASS,True,46345,0,,,Stop.
+K02,Duplicates,"Clean table has one row per month, provider and specialty",PASS,True,46345,0,,,Stop.
+K03,Reconciliation,"Our national totals equal the published NHS England headline (within 18 weeks, over 18 weeks, over 52 weeks; 13 months x 3 figures)",PASS,True,39,0,,0 months missing from published file,"Stop. If we cannot match the published number, we do not publish ours."
+K04,Completeness,Every NHS trust (3-character code starting with R) is present in all 13 months,FAIL,False,149,9,,31 trust-months missing,Trusts with missing months cannot be tracked over time. They are left out of the trend ranking and listed in outputs/trusts_not_comparable.csv so someone can chase them.
+K05,Outliers,"No NHS trust with 5,000+ waiting changes by more than 30% in one month",FAIL,False,1579,1,,RA7 Jul 2026,"A jump this big is usually a merger or a reporting change, not a real change in waits. The trust is left out of the trend ranking and listed in outputs/trusts_not_comparable.csv."
+K06,Outliers,National waiting list never moves more than 5% between months,PASS,False,12,0,,,Nothing needed if it passes.
+K07,Consistency,Each provider code keeps one name over the 13 months,FAIL,False,554,4,,"RA7, RRF, RWW, RXG",Cosmetic. The analysis uses the most recent name for each code.
+X01,Cross-check (SQL vs pandas),"National waiting, within-18 and over-52 per month: pandas equals SQL",PASS,True,39,0,,,Stop. Two ways of adding up the same file must agree.
+X02,Cross-check (SQL vs pandas),Specialty change in 18-week share and extra late patients: pandas equals SQL,PASS,True,46,0,,,Stop.
+X03,Cross-check (SQL vs pandas),The set of trusts we can track: pandas equals SQL,PASS,True,149,0,,,Stop.
+X04,Cross-check (SQL vs pandas),Top 10 of the action list: pandas equals SQL,PASS,True,10,0,,,Stop.
